@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#000000" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>Lux Oudh — Discover</title>
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('luxoudh-theme');
+      var sys = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = saved || sys;
+    } catch (e) {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  })();
+</script>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <aside class="sidebar" aria-label="Primary">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-copy">
+        <span class="brand-name">Lux Oudh</span>
+        <span class="brand-sub" lang="ar" dir="rtl">دار العود الفاخر</span>
+      </span>
+    </div>
+
+    <nav class="nav" id="nav">
+      <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+      <a href="#" class="nav-item is-active" data-view="Discover" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 13.7 9l5.5 1.7-5.5 1.7L12 18l-1.7-5.6L4.8 10.7 10.3 9z"/></svg>
+        <span class="nav-label">Discover</span>
+      </a>
+      <a href="#" class="nav-item" data-view="Oud">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c3.2 3.6 5.2 6.4 5.2 9.2a5.2 5.2 0 0 1-10.4 0c0-2.8 2-5.6 5.2-9.2z"/></svg>
+        <span class="nav-label">Oud</span>
+      </a>
+      <a href="#" class="nav-item" data-view="Perfume">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="9" width="10" height="11.5" rx="2.4"/><path d="M10.4 9V6.2h3.2V9M9.4 4h5.2"/></svg>
+        <span class="nav-label">Perfume</span>
+      </a>
+      <a href="#" class="nav-item" data-view="Attar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3.5h4v4l2 3.2V20a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-9.3l2-3.2z"/><path d="M8 14.5h8"/></svg>
+        <span class="nav-label">Attar</span>
+      </a>
+      <a href="#" class="nav-item" data-view="Bakhoor">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c2.6 2.4 1.2 4.2.2 5.6-1 1.5-.4 2.6 1.1 3.4"/><path d="M9 13.6c-.8-1.1-.4-2.4.5-3.4"/><path d="M5 18.5h14l-1.6 2.6H6.6z"/></svg>
+        <span class="nav-label">Bakhoor</span>
+      </a>
+      <a href="#" class="nav-item" data-view="Home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 10.6 12 4.5l7.5 6.1V20h-15z"/><path d="M10 20v-5h4v5"/></svg>
+        <span class="nav-label">Home</span>
+      </a>
+      <a href="#" class="nav-item" data-view="Gifts">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11.5" rx="1.8"/><path d="M3.5 13h17M12 9v11.5"/><path d="M12 9C9.6 9 8 7.9 8 6.4A2.2 2.2 0 0 1 12 5a2.2 2.2 0 0 1 4 1.4C16 7.9 14.4 9 12 9z"/></svg>
+        <span class="nav-label">Gifts</span>
+      </a>
+      <a href="#" class="nav-item" data-view="Accessories">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 4.4H20v7.4l-8.8 8.8-7.4-7.4z"/><circle cx="16.2" cy="8" r="1.2"/></svg>
+        <span class="nav-label">Accessories</span>
+      </a>
+
+      <div class="nav-sep" role="separator"></div>
+
+      <a href="#" class="nav-item" data-view="Bag">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l-1 12h-11z"/><path d="M9 8.5V6.8a3 3 0 0 1 6 0v1.7"/></svg>
+        <span class="nav-label">Bag</span>
+        <span class="nav-count" id="bagCount">0</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <button class="profile" id="profileBtn" aria-haspopup="dialog" aria-expanded="false" aria-label="Your profile">
+        <span class="profile-avatar" aria-hidden="true">AK</span>
+        <span class="profile-info">
+          <b>Adil Karim</b>
+          <em>adil.karim@example.com</em>
+        </span>
+        <span class="profile-tier">Gold</span>
+      </button>
+      <button class="collapse-btn" id="collapseBtn" aria-label="Collapse sidebar" aria-expanded="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
+        <span class="collapse-label">Collapse</span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-brand">
+          <h1 class="topbar-title" id="topbarTitle">Lux Oudh</h1>
+          <span class="topbar-sub" lang="ar" dir="rtl">دار العود الفاخر</span>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn search-toggle" id="searchToggle" aria-label="Search" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+          </button>
+          <label class="search" id="searchWrap">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+            <input id="search" type="search" placeholder="Search ouds, attars" aria-label="Search products" autocomplete="off" />
+            <button type="button" class="search-cancel" id="searchCancel">Cancel</button>
+          </label>
+          <div class="cur">
+            <button class="cur-btn" id="curBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Change currency">
+              <span id="curCode">USD</span>
+            </button>
+            <div class="cur-pop" id="curPop" role="listbox" aria-label="Select currency" hidden></div>
+          </div>
+          <button class="icon-btn theme-btn" id="themeBtn" aria-label="Switch to light mode">
+            <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.3 8.3 0 0 1 9.4 3.8 8.6 8.6 0 1 0 20.2 14.6z"/></svg>
+            <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.7v2.1M12 19.2v2.1M2.7 12h2.1M19.2 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M18.5 5.5 17 7M7 17l-1.5 1.5"/></svg>
+          </button>
+          <button class="icon-btn" id="bagBtn" aria-label="Open bag">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l-1 12h-11z"/><path d="M9 8.5V6.8a3 3 0 0 1 6 0v1.7"/></svg>
+            <span class="bag-pill" id="bagPill" hidden>0</span>
+          </button>
+          <button class="icon-btn profile-mini" id="profileBtnMobile" aria-haspopup="dialog" aria-expanded="false" aria-label="Your profile">AK</button>
+        </div>
+      </div>
+      <div class="search-slot" aria-hidden="true"></div>
+    </header>
+
+    <div id="viewDiscover">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot"></span>New release</p>
+          <h2 class="display">Oud, distilled<br />to its silence.</h2>
+          <p class="lede">Royal Oud Noir. Cambodian oud aged twelve years, wrapped in rose absolute and grey amber. From <span class="amount" id="heroFrom">$420</span>.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-open="oud-royal-noir">Buy</button>
+            <button class="btn btn-quiet" data-go="Oud">Shop oud
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+          <dl class="hero-stats">
+            <div><dt>Concentration</dt><dd>Extrait 30%</dd></div>
+            <div><dt>Aged</dt><dd>12 years</dd></div>
+            <div><dt>Longevity</dt><dd>14+ hours</dd></div>
+          </dl>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="glow" style="--c:#8b7a5e"></div>
+          <div class="shape shape--flacon shape--hero"></div>
+        </div>
+      </section>
+
+      <div class="info-strip">
+        <div><b>Free delivery</b><span>on orders over <em class="amount" id="freeAt">$150</em></span></div>
+        <div><b>30-day returns</b><span>even if opened</span></div>
+        <div><b>Gift wrap</b><span>complimentary</span></div>
+        <div><b id="infoFrom">From $420</b><span>this collection</span></div>
+      </div>
+
+      <section class="section" id="featuredSection">
+        <div class="section-head">
+          <h3>Featured this week</h3>
+          <div class="rail-arrows">
+            <button class="round-btn" id="railPrev" aria-label="Scroll featured left">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
+            </button>
+            <button class="round-btn" id="railNext" aria-label="Scroll featured right">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="rail" id="rail">
+          <div class="rail-track" id="railTrack"></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="section" id="collectionSection">
+      <div class="section-head">
+        <h3 id="collectionTitle">The collection</h3>
+        <span class="count-note" id="countNote"></span>
+        <div class="segmented" id="segmented" role="tablist" aria-label="Filter by category">
+          <span class="seg-thumb" id="segThumb" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="noResults" hidden>No products match that search.</p>
+    </section>
+
+    <section class="section" id="bagSection" hidden>
+      <div class="section-head">
+        <h3>Your bag</h3>
+        <span class="count-note" id="bagNote"></span>
+      </div>
+      <div class="bag">
+        <div class="bag-list" id="bagList"></div>
+        <aside class="bag-sum" id="bagSum">
+          <h4>Summary</h4>
+          <div class="sum-row"><span>Subtotal</span><b id="sumSubtotal">$0</b></div>
+          <div class="sum-row"><span>Delivery</span><b id="sumDelivery">$0</b></div>
+          <div class="sum-row"><span>Member discount</span><b id="sumDiscount">−$0</b></div>
+          <div class="sum-row sum-total"><span>Total</span><b id="sumTotal">$0</b></div>
+          <button class="add-btn" id="checkoutBtn">Checkout</button>
+          <p class="sum-note" id="sumNote">Free delivery on orders over $150.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section pay" id="paySection" hidden>
+      <div class="pay-wrap" id="payForm">
+        <div class="pay-main">
+          <button class="link-back" id="payBack">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
+            Back to bag
+          </button>
+          <h3 class="pay-title">Checkout</h3>
+          <p class="pay-sub">Demo checkout — no card is charged, nothing leaves this page.</p>
+
+          <div class="card-mock" id="cardMock">
+            <div class="card-mock-top">
+              <span class="card-chip" aria-hidden="true"></span>
+              <span class="card-brand" id="mockBrand">Card</span>
+            </div>
+            <span class="card-num" id="mockNum">•••• •••• •••• ••••</span>
+            <div class="card-mock-row">
+              <span id="mockName">YOUR NAME</span>
+              <span id="mockExp">MM/YY</span>
+            </div>
+          </div>
+
+          <form class="pay-form" id="payFormEl" novalidate>
+            <label class="field">
+              <span>Name on card</span>
+              <input id="fName" autocomplete="cc-name" placeholder="Adil Karim" />
+              <em class="err"></em>
+            </label>
+
+            <label class="field">
+              <span>Card number</span>
+              <input id="fNum" inputmode="numeric" autocomplete="cc-number" placeholder="4242 4242 4242 4242" maxlength="19" />
+              <em class="err"></em>
+            </label>
+
+            <div class="field-row">
+              <label class="field">
+                <span>Expiry</span>
+                <input id="fExp" inputmode="numeric" autocomplete="cc-exp" placeholder="09/28" maxlength="5" />
+                <em class="err"></em>
+              </label>
+              <label class="field">
+                <span>CVC</span>
+                <input id="fCvc" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4" />
+                <em class="err"></em>
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Email for the receipt</span>
+              <input id="fEmail" type="email" autocomplete="email" placeholder="you@example.com" />
+              <em class="err"></em>
+            </label>
+
+            <div class="opt-group">
+              <div class="opt-label"><span>Delivery</span><b id="deliveryNote">2–4 days · free</b></div>
+              <div class="chips" id="deliveryChips">
+                <button type="button" class="chip" data-delivery="standard" aria-pressed="true">Standard · 2–4 days</button>
+                <button type="button" class="chip" data-delivery="express" aria-pressed="false">Express · tomorrow +$12</button>
+              </div>
+            </div>
+
+            <div class="promo-row">
+              <label class="field">
+                <span>Promo code</span>
+                <input id="fPromo" placeholder="Try OUDH15" />
+                <em class="err"></em>
+              </label>
+              <button type="button" class="ghost-btn" id="promoBtn">Apply</button>
+            </div>
+
+            <button class="add-btn pay-btn" id="payBtn" type="submit">
+              <span>Pay</span>
+              <i class="spinner" aria-hidden="true"></i>
+            </button>
+          </form>
+        </div>
+
+        <aside class="pay-sum">
+          <h4>Order summary</h4>
+          <div class="pay-items" id="payItems"></div>
+          <div class="sum-row"><span>Subtotal</span><b id="pSub">$0</b></div>
+          <div class="sum-row"><span>Delivery</span><b id="pDeliv">—</b></div>
+          <div class="sum-row"><span>Member discount</span><b id="pDisc">−$0</b></div>
+          <div class="sum-row" id="promoRow" hidden><span>Promo</span><b id="pPromo">−$0</b></div>
+          <div class="sum-row sum-total"><span>Total</span><b id="pTotal">$0</b></div>
+          <p class="sum-note">Oudh Circle Gold · 10% member discount applied.</p>
+        </aside>
+      </div>
+
+      <div class="pay-done" id="payDone" hidden>
+        <div class="tick" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="m5 12.4 4.6 4.6L19 7.6"/></svg>
+        </div>
+        <h3>Order confirmed</h3>
+        <p class="done-note" id="doneNote">Thank you — your oud is being wrapped.</p>
+        <p class="done-id" id="doneId"></p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-go="Discover">Continue shopping</button>
+          <button class="btn btn-quiet" data-go="Bag">View bag</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>Lux Oudh — demo store. Products are placeholders, all prices in USD including VAT.</p>
+    </footer>
+  </main>
+
+  <nav class="tabbar" id="tabbar" aria-label="Sections">
+    <span class="tab-ind" id="tabInd" aria-hidden="true"></span>
+    <button class="tab is-active" data-go="Discover">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 13.7 9l5.5 1.7-5.5 1.7L12 18l-1.7-5.6L4.8 10.7 10.3 9z"/></svg>
+      <span>Discover</span>
+    </button>
+    <button class="tab" data-go="Oud">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c3.2 3.6 5.2 6.4 5.2 9.2a5.2 5.2 0 0 1-10.4 0c0-2.8 2-5.6 5.2-9.2z"/></svg>
+      <span>Oud</span>
+    </button>
+    <button class="tab" data-go="Perfume">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="9" width="10" height="11.5" rx="2.4"/><path d="M10.4 9V6.2h3.2V9M9.4 4h5.2"/></svg>
+      <span>Perfume</span>
+    </button>
+    <button class="tab" data-go="Gifts">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11.5" rx="1.8"/><path d="M3.5 13h17M12 9v11.5"/><path d="M12 9C9.6 9 8 7.9 8 6.4A2.2 2.2 0 0 1 12 5a2.2 2.2 0 0 1 4 1.4C16 7.9 14.4 9 12 9z"/></svg>
+      <span>Gifts</span>
+    </button>
+    <button class="tab" data-go="Bag">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l-1 12h-11z"/><path d="M9 8.5V6.8a3 3 0 0 1 6 0v1.7"/></svg>
+      <span>Bag</span>
+      <i class="tab-count" id="tabCount" hidden>0</i>
+    </button>
+  </nav>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
+  <div class="sheet-grip" id="sheetGrip" aria-hidden="true"></div>
+  <button class="sheet-close" id="sheetClose" aria-label="Close">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>
+  </button>
+  <div class="sheet-body" id="sheetBody"></div>
+</aside>
+
+<div class="profile-pop" id="profilePop" role="dialog" aria-label="Profile" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
